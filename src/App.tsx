@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
-import { projects, type LensId } from "@/data/content";
+import type { LensId } from "@/data/content";
 import { Nav } from "@/components/site/Nav";
 import { Hero } from "@/components/site/Hero";
 import { Work, Drawer } from "@/components/site/Work";
@@ -13,24 +13,10 @@ const initialLens = (): LensId => {
   return isLens(q) ? q : "sde";
 };
 
-const initialProject = (): string | null => {
-  const q = new URLSearchParams(location.search).get("project");
-  return q && projects.some((p) => p.id === q) ? q : null;
-};
-
-/** Keeps ?project= in the address bar so a case study can be shared as a link. */
-function setProjectParam(id: string | null) {
-  const u = new URL(location.href);
-  if (id) u.searchParams.set("project", id);
-  else u.searchParams.delete("project");
-  history.replaceState(history.state, "", u);
-}
-
 export function App() {
   const [lens, setLensState] = useState<LensId>(initialLens);
-  const [open, setOpenState] = useState<string | null>(initialProject);
-  const setOpen = useCallback((id: string) => { setOpenState(id); setProjectParam(id); }, []);
-  const close = useCallback(() => { setOpenState(null); setProjectParam(null); }, []);
+  const [open, setOpen] = useState<string | null>(null);
+  const close = useCallback(() => setOpen(null), []);
 
   const setLens = (l: LensId) => {
     setLensState(l);

@@ -1,37 +1,11 @@
-import { lazy, Suspense, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { AnimatePresence, m as motion } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import { filters, lenses, projects, type LensId, type Project } from "@/data/content";
-import { Chip, ProjectLinks, SectionLabel } from "./Primitives";
-import { ArchFlow } from "./ArchFlow";
-import { Gallery } from "./Gallery";
+import { ArchDiagram, Chip, ProjectLinks, SectionLabel } from "./Primitives";
 import { useFocusTrap } from "./hooks";
 
-// Demos and charts load only when a project that uses them is on screen.
-const RouterDemo = lazy(() => import("./demos/RouterDemo"));
-const AnalyzerDemo = lazy(() => import("./demos/AnalyzerDemo"));
-const ResearchCharts = lazy(() => import("./charts/ResearchCharts"));
-
 export const byId = (id: string) => projects.find((p) => p.id === id)!;
-
-function Loading() {
-  return <div className="h-48 animate-pulse rounded-sm border border-border bg-muted/40" aria-label="Loading" />;
-}
-
-/** The one visual a project leads with: screens, a live demo, or result charts. */
-function ProjectVisual({ p, place }: { p: Project; place: "featured" | "drawer" }) {
-  if (p.media?.length) return <Gallery items={p.media} note={p.mediaNote} variant={place === "featured" ? "featured" : "grid"} />;
-  if (p.demo) return <Suspense fallback={<Loading />}>{p.demo === "router" ? <RouterDemo /> : <AnalyzerDemo />}</Suspense>;
-  if (p.charts) return <Suspense fallback={<Loading />}><ResearchCharts which={p.charts} /></Suspense>;
-  return null;
-}
-
-function visualLabel(p: Project) {
-  if (p.media?.length) return "Screens";
-  if (p.demo) return "Try it";
-  if (p.charts) return "Results";
-  return null;
-}
 
 export function Work({ lens, onOpen }: { lens: LensId; onOpen: (id: string) => void }) {
   const [filter, setFilter] = useState<(typeof filters)[number]>("All");
@@ -39,7 +13,6 @@ export function Work({ lens, onOpen }: { lens: LensId; onOpen: (id: string) => v
   const featured = ordered[0]!;
   const rest = ordered.slice(1).filter((p) => !p.categories.includes("Research")); // research lives in its own section
   const list = rest.filter((p) => filter === "All" || p.categories.includes(filter));
-  const vLabel = visualLabel(featured);
 
   return (
     <section id="work" aria-labelledby="work-title" className="container-site py-16 md:py-20">
@@ -61,19 +34,13 @@ export function Work({ lens, onOpen }: { lens: LensId; onOpen: (id: string) => v
           </div>
           <div className="col-span-12 md:col-span-4 md:col-start-9">
             <p className="label-mono text-muted-foreground">Headline metric</p>
-            <p className="mt-2 font-mono text-[1.25rem] leading-snug">{featured.metric.split(" · ").map((part, i) => <span key={part}>{i ? " · " : ""}<span className="whitespace-nowrap">{part}</span></span>)}</p>
+            <p className="mt-2 font-mono text-[1.25rem] leading-snug">{featured.metric}</p>
             <p className="mt-6 label-mono text-muted-foreground">Problem</p>
             <p className="mt-2 text-muted-foreground">{featured.problem}</p>
           </div>
-          {vLabel && (
-            <div className="col-span-12">
-              <p className="label-mono mb-3 text-muted-foreground">{vLabel}</p>
-              <ProjectVisual p={featured} place="featured" />
-            </div>
-          )}
           <div className="col-span-12">
-            <p className="label-mono mb-3 text-muted-foreground">How a request flows</p>
-            <ArchFlow nodes={featured.arch} note={featured.archNote} />
+            <p className="label-mono mb-3 text-muted-foreground">Architecture</p>
+            <ArchDiagram nodes={featured.architecture} note={featured.architectureNote} />
           </div>
           <div className="col-span-12 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap gap-1.5">{featured.stack.map((s) => <Chip key={s}>{s}</Chip>)}</div>
@@ -111,11 +78,9 @@ export function Work({ lens, onOpen }: { lens: LensId; onOpen: (id: string) => v
 }
 
 export function ProjectRow({ p, onOpen, note }: { p: Project; onOpen: (id: string) => void; note?: string }) {
-  const tag = visualLabel(p);
-  const thumb = p.media?.[0];
   return (
     <li className="border-b border-border">
-      <div className="group relative grid grid-cols-12 gap-x-6 gap-y-3 py-6 transition-colors hover:bg-muted/50 md:-mx-3 md:px-3">
+      <div className="group relative grid grid-cols-12 gap-x-6 gap-y-3 py-6 transition-colors hover:bg-muted/50 md:px-3 md:-mx-3">
         <div className="col-span-12 md:col-span-5">
           <button onClick={() => onOpen(p.id)} className="text-left after:absolute after:inset-0 after:content-['']">
             <span className="font-serif text-h3 decoration-signal decoration-1 underline-offset-4 group-hover:underline">{p.title}</span>
@@ -123,18 +88,13 @@ export function ProjectRow({ p, onOpen, note }: { p: Project; onOpen: (id: strin
           </button>
           <p className="mt-1 max-w-[60ch] text-muted-foreground">{note ?? p.pitch}</p>
         </div>
-        <div className="col-span-12 md:col-span-4">
-          {thumb && (
-            <img src={thumb.thumb} alt="" width={960} height={600} loading="lazy" decoding="async" className="mb-2.5 block aspect-[16/10] w-full max-w-[240px] rounded-sm border border-border object-cover object-top" />
-          )}
-          <div className="flex flex-wrap gap-1.5">{p.stack.slice(0, 5).map((s) => <Chip key={s}>{s}</Chip>)}</div>
+        <div className="col-span-12 flex flex-wrap content-start gap-1.5 md:col-span-4">
+          {p.stack.slice(0, 5).map((s) => <Chip key={s}>{s}</Chip>)}
         </div>
         <div className="relative z-10 col-span-12 flex flex-col gap-2 md:col-span-3 md:items-end">
           <span className="font-mono text-label">{p.metric}</span>
           <ProjectLinks demoUrl={p.demoUrl} repoUrl={p.repoUrl} />
-          <span aria-hidden className="font-mono text-label text-muted-foreground group-hover:text-foreground">
-            {tag ? `${tag} · ` : ""}Case study →
-          </span>
+          <span aria-hidden className="hidden font-mono text-label text-muted-foreground group-hover:text-foreground md:inline">Case study →</span>
         </div>
       </div>
     </li>
@@ -145,7 +105,6 @@ export function Drawer({ id, onClose }: { id: string | null; onClose: () => void
   const ref = useRef<HTMLDivElement>(null);
   useFocusTrap(ref, !!id, onClose);
   const p = id ? byId(id) : null;
-  const vLabel = p ? visualLabel(p) : null;
   return (
     <AnimatePresence>
       {p && (
@@ -160,7 +119,7 @@ export function Drawer({ id, onClose }: { id: string | null; onClose: () => void
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: 40, opacity: 0 }}
             transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
-            className="absolute inset-y-0 right-0 w-full overflow-y-auto overscroll-contain border-l border-border bg-background md:w-[780px]"
+            className="absolute inset-y-0 right-0 w-full overflow-y-auto overscroll-contain border-l border-border bg-background md:w-[680px]"
           >
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-background px-6 py-4">
               <span className="label-mono text-muted-foreground">Case study · {p.categories.join(" · ")}</span>
@@ -168,7 +127,7 @@ export function Drawer({ id, onClose }: { id: string | null; onClose: () => void
                 <X size={16} strokeWidth={1.5} />
               </button>
             </div>
-            <div className="space-y-9 px-6 py-8">
+            <div className="space-y-8 px-6 py-8">
               <header>
                 <h2 id="drawer-title" className="font-serif text-[2.5rem] leading-[1.05] md:text-h2">{p.title}</h2>
                 <p className="mt-2 font-mono text-label text-muted-foreground">{p.subtitle}{p.researchNote ? ` · ${p.researchNote}` : ""}</p>
@@ -176,19 +135,8 @@ export function Drawer({ id, onClose }: { id: string | null; onClose: () => void
                 <p className="mt-4 inline-block border-l-2 border-signal pl-3 font-mono text-label">{p.metric}</p>
               </header>
               <Block t="Problem"><p>{p.problem}</p></Block>
-              {vLabel && <Block t={vLabel} wide><ProjectVisual p={p} place="drawer" /></Block>}
               <Block t="What I built"><List items={p.built} /></Block>
-              <Block t="How a request flows" wide><ArchFlow nodes={p.arch} note={p.archNote} /></Block>
-              <Block t="Decisions & trade-offs">
-                <dl className="space-y-5">
-                  {p.decisions.map((d) => (
-                    <div key={d.title}>
-                      <dt className="font-serif text-[1.35rem] leading-snug">{d.title}</dt>
-                      <dd className="mt-1 text-muted-foreground">{d.body}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </Block>
+              <Block t="Architecture"><ArchDiagram nodes={p.architecture} note={p.architectureNote} /></Block>
               <Block t="Hard problems I solved"><List items={p.hardProblems} /></Block>
               <Block t="Results"><List items={p.results} /></Block>
               <Block t="Stack"><div className="flex flex-wrap gap-1.5">{p.stack.map((s) => <Chip key={s}>{s}</Chip>)}</div></Block>
@@ -201,11 +149,11 @@ export function Drawer({ id, onClose }: { id: string | null; onClose: () => void
   );
 }
 
-function Block({ t, children, wide }: { t: string; children: React.ReactNode; wide?: boolean }) {
+function Block({ t, children }: { t: string; children: React.ReactNode }) {
   return (
     <section className="border-t border-border pt-4">
       <h3 className="label-mono mb-3 text-muted-foreground">{t}</h3>
-      <div className={wide ? "" : "max-w-[68ch]"}>{children}</div>
+      <div className="max-w-[68ch]">{children}</div>
     </section>
   );
 }

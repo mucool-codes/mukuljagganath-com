@@ -49,9 +49,6 @@
   --available: #16a34a;
   --grid-dot: rgb(17 17 17 / 0.1);
   --overlay: rgb(17 17 17 / 0.35);
-  --chart-hi: #2541b2;
-  --chart-base: #8a887f;
-  --chart-grid: rgb(17 17 17 / 0.12);
 }
 
 .dark {
@@ -67,9 +64,6 @@
   --available: #4ade80;
   --grid-dot: rgb(237 235 228 / 0.07);
   --overlay: rgb(0 0 0 / 0.6);
-  --chart-hi: #7389ee;
-  --chart-base: #77756d;
-  --chart-grid: rgb(237 235 228 / 0.12);
 }
 
 @layer base {
