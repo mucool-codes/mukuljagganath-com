@@ -1,7 +1,7 @@
 {
   // Cloudflare Workers config: serves the built static site from ./dist.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "mukuljagganath",
+  "name": "mukuljagganath-com",
   "compatibility_date": "2026-06-01",
   "assets": {
     "directory": "./dist",
