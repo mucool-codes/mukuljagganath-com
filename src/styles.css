@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --text-h1: 4.5rem;
+  --text-h1--line-height: 1.02;
+  --text-h2: 3rem;
+  --text-h2--line-height: 1.08;
+  --text-h3: 1.75rem;
+  --text-h3--line-height: 1.2;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.6;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.6;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
+  --color-available: var(--available);
+  --color-overlay: var(--overlay);
+}
+
+:root {
+  --background: #f6f5f1;
+  --foreground: #111111;
+  --muted: #ebe9e2;
+  --muted-foreground: #5a5953;
+  --border: rgb(17 17 17 / 0.16);
+  --signal: #2541b2; /* ink blue */
+  --signal-ink: #2541b2;
+  --signal-foreground: #ffffff;
+  --destructive: #b42318;
+  --available: #16a34a;
+  --grid-dot: rgb(17 17 17 / 0.1);
+  --overlay: rgb(17 17 17 / 0.35);
+}
+
+.dark {
+  --background: #0e0e0c;
+  --foreground: #edebe4;
+  --muted: #1a1a17;
+  --muted-foreground: #a8a69d;
+  --border: rgb(237 235 228 / 0.16);
+  --signal: #93a6ff;
+  --signal-ink: #93a6ff;
+  --signal-foreground: #0e0e0c;
+  --destructive: #f97066;
+  --available: #4ade80;
+  --grid-dot: rgb(237 235 228 / 0.07);
+  --overlay: rgb(0 0 0 / 0.6);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; color-scheme: light; }
+  html.dark { color-scheme: dark; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    background-color: var(--color-background);
+    background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 2px; }
+  ::selection { background: var(--signal); color: var(--signal-foreground); }
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) { padding-inline: 2rem; }
+}
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@utility link-ink {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--border);
+  transition: text-decoration-color 150ms;
+  &:hover { text-decoration-color: var(--signal); }
+}
+@utility text-signal-ink {
+  color: var(--signal-ink);
+}
