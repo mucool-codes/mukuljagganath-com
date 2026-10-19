@@ -264,6 +264,10 @@ export const skills: { group: string; items: string[] }[] = [
 export const skillsNote =
   "I use AI coding assistants daily and validate every output with tests, schema checks and code review.";
 
+// Web3Forms access key. Public by design: it can only send email to mukuljagganath@gmail.com.
+// Can be overridden at build time with VITE_WEB3FORMS_KEY.
+export const web3formsKey = "5daec81d-09c9-4b2c-80ca-67df14c6cdf7";
+
 export const contactOptions = {
   roleTypes: ["Full-time 2027", "Internship", "Contract"],
   projectTypes: ["Web app", "Backend & API", "AI/ML integration", "Other"],

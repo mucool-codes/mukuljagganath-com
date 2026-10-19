@@ -5,7 +5,7 @@ Personal site: React 19 + Vite + Tailwind 4, a static build hosted on Cloudflare
 - **Edit content:** `src/data/content.ts`. Every word on the site lives in this file.
 - **Run locally:** `npm install`, then `npm run dev`.
 - **Build:** `npm run build`. The output goes to `dist/`.
-- **Environment variable:** `VITE_WEB3FORMS_KEY`. Get the key from web3forms.com and set it in Cloudflare Pages under Settings → Variables.
+- **Form key:** the Web3Forms key is in `src/data/content.ts` (`web3formsKey`). It is public by design. You can override it with the `VITE_WEB3FORMS_KEY` environment variable.
 - **Resumes:** `public/resume/*.pdf`. To update one, replace the file and keep the same file name.
 
 ## Enquiries

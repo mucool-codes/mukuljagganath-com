@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, m as motion } from "framer-motion";
 import { Loader2 } from "lucide-react";
-import { contactOptions, profile } from "@/data/content";
+import { contactOptions, profile, web3formsKey } from "@/data/content";
 import { SectionLabel } from "./Primitives";
 import { useEmail } from "./hooks";
 
@@ -60,7 +60,7 @@ export function Contact() {
     if (bot) { setSent(v); setStatus("sent"); return; } // honeypot: pretend success, send nothing
     setStatus("sending");
     try {
-      const key = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
+      const key = (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined) || web3formsKey;
       if (!key) throw new Error("missing key");
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
