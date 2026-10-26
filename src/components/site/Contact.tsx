@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, m as motion } from "framer-motion";
 import { Loader2 } from "lucide-react";
 import { contactOptions, profile, web3formsKey } from "@/data/content";
 import { SectionLabel } from "./Primitives";
 import { useEmail } from "./hooks";
+import { Magnetic } from "./Polish";
 
 type Tab = "hiring" | "project";
 type Fields = Record<string, string>;
@@ -39,6 +40,19 @@ export function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [sent, setSent] = useState<Fields>({});
   const [bot, setBot] = useState(false);
+
+  // The website builder can hand over a ready-made brief.
+  useEffect(() => {
+    const onPlan = (e: Event) => {
+      const d = (e as CustomEvent<Fields>).detail;
+      setTab("project");
+      setErrors({});
+      setStatus("idle");
+      setF((p) => ({ ...p, ...d }));
+    };
+    window.addEventListener("plan:prefill", onPlan);
+    return () => window.removeEventListener("plan:prefill", onPlan);
+  }, []);
 
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setF((p) => ({ ...p, [k]: e.target.value }));
@@ -91,7 +105,7 @@ export function Contact() {
     <div>
       <label htmlFor={`contact-${k}`} className="label-mono text-muted-foreground">{labels[k]}{required && <span className="text-signal-ink"> *</span>}</label>
       {k === "message" ? (
-        <textarea id={`contact-${k}`} rows={5} value={f[k] ?? ""} onChange={set(k)} placeholder={placeholders[tab]} aria-invalid={!!errors[k]} aria-describedby={errors[k] ? `err-${k}` : undefined} className={input} />
+        <textarea id={`contact-${k}`} rows={Math.min(12, Math.max(5, (f[k] ?? "").split("\n").length + 1))} value={f[k] ?? ""} onChange={set(k)} placeholder={placeholders[tab]} aria-invalid={!!errors[k]} aria-describedby={errors[k] ? `err-${k}` : undefined} className={input} />
       ) : (
         <input id={`contact-${k}`} type={type} value={f[k] ?? ""} onChange={set(k)} aria-invalid={!!errors[k]} aria-describedby={errors[k] ? `err-${k}` : undefined} autoComplete={k === "name" ? "name" : k === "email" ? "email" : k === "company" ? "organization" : undefined} className={input} />
       )}
@@ -110,7 +124,7 @@ export function Contact() {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="container-site py-16 md:py-20">
-      <SectionLabel n="05" title="Contact" />
+      <SectionLabel n="06" title="Contact" />
       <div className="grid grid-cols-12 gap-x-6 gap-y-10">
         <div className="col-span-12 md:col-span-7">
           <h2 id="contact-title" className="font-serif text-[2.5rem] leading-[1.05] md:text-h2">Let's build something.</h2>
@@ -160,10 +174,12 @@ export function Contact() {
                   </div>
                   {field("message", true)}
                   <input type="checkbox" name="botcheck" checked={bot} onChange={(e) => setBot(e.target.checked)} className="hidden" tabIndex={-1} aria-hidden autoComplete="off" />
-                  <button type="submit" disabled={status === "sending"} className="inline-flex h-11 items-center gap-2 rounded-sm bg-signal px-6 font-medium text-signal-foreground hover:opacity-90 disabled:opacity-60">
-                    {status === "sending" && <Loader2 size={16} strokeWidth={1.5} className="animate-spin" aria-hidden />}
-                    {status === "sending" ? "Sending…" : "Send enquiry"}
-                  </button>
+                  <Magnetic>
+                    <button type="submit" disabled={status === "sending"} className="inline-flex h-11 items-center gap-2 rounded-sm bg-signal px-6 font-medium text-signal-foreground hover:opacity-90 disabled:opacity-60">
+                      {status === "sending" && <Loader2 size={16} strokeWidth={1.5} className="animate-spin" aria-hidden />}
+                      {status === "sending" ? "Sending…" : "Send enquiry"}
+                    </button>
+                  </Magnetic>
                   {status === "error" && (
                     <p role="alert" className="border-l-2 border-destructive pl-3 text-destructive">
                       That didn't send. Please email me directly at{" "}

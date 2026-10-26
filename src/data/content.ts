@@ -78,6 +78,8 @@ export type Project = {
   stack: string[];
   metric: string;
   architecture: string[];
+  /** One plain-language note per architecture stage, used by the scroll-told case study. */
+  archNotes: string[];
   architectureNote?: string;
   hardProblems: string[];
   results: string[];
@@ -104,6 +106,7 @@ export const projects: Project[] = [
     stack: ["React 18", "FastAPI", "PostgreSQL 16", "SQLAlchemy 2 async", "Alembic", "scikit-learn", "SHAP", "Docker", "nginx"],
     metric: "68 tests · 16 tables",
     architecture: ["React SPA", "nginx", "FastAPI", "routes → services → repositories", "PostgreSQL"],
+    archNotes: ["A partner clicks a referral link or opens the dashboard: a React 18 app with separate admin and partner areas.", "nginx serves the built app and passes /api calls and the /r/{slug} click-tracking redirects to the backend.", "Async FastAPI checks the JWT and the user's role. Routes stay thin: no business rules, no SQL.", "Services apply attribution, commission tiers and wallet rules; each entity has one repository that owns its queries.", "PostgreSQL 16 stores 16 tables with Alembic migrations. Every wallet change is an immutable ledger row, and payouts are audit-logged."],
     architectureNote: "background tasks → ML scorers (fraud, quality, churn)",
     hardProblems: [
       "Idempotent commissions, so a conversion is never double-credited.",
@@ -134,6 +137,7 @@ export const projects: Project[] = [
     stack: ["React 19", "FastAPI", "SQLAlchemy", "XGBoost", "PyTorch", "sentence-transformers", "spaCy"],
     metric: "4-tier catalog · 403-dim features",
     architecture: ["Chat UI", "FastAPI", "ML router (XGBoost)", "Provider registry", "RoutingTrace + UsageEvent"],
+    archNotes: ["A user sends a message from the React 19 chat, which shows which model answered and why.", "FastAPI stores the message, then asks the router which of the 4 tiers it needs.", "An XGBoost classifier reads 403 features (MiniLM embeddings + 19 spaCy features). If it fails, a rule-based router answers instead.", "The provider registry picks the key (yours, the system's or a mock) and calls OpenAI, Anthropic or the mock.", "Each answer records why it was routed and what it cost against the top-tier baseline, so the savings dashboard is real."],
     architectureNote: "heuristic router as backup, so every request completes",
     hardProblems: [
       "XGBoost over 403-dim features (MiniLM embeddings + 19 spaCy features) compared against a REINFORCE contextual bandit.",
@@ -162,6 +166,7 @@ export const projects: Project[] = [
     stack: ["Next.js 15", "TypeScript", "Tesseract.js", "Zod", "Gemini", "Vitest", "Vercel"],
     metric: "~93% coverage · 10 Vitest suites",
     architecture: ["Upload", "pdf-parse | OCR Web Worker", "ExtractedDoc", "/api/analyze", "Gemini + Zod"],
+    archNotes: ["A creator drops in a PDF or an image of their post; size and type are checked in the browser and again on the server.", "PDFs are parsed on the server; images are read in the browser with Tesseract.js to stay inside Vercel's 10-second limit.", "Both paths produce the same typed shape, so the rest of the app never cares where the text came from.", "The analysis route is rate-limited per IP and calls the model with a 12-second timeout.", "Gemini's reply is cleaned and validated with Zod; if it's still unusable, a rule engine writes the suggestions."],
     architectureNote: "malformed or missing LLM output → heuristic rule engine",
     hardProblems: [
       "Split extraction to stay within Vercel's 10s / 4.5MB limits.",
@@ -191,6 +196,7 @@ export const projects: Project[] = [
     stack: ["Python", "PyTorch", "PyTorch Geometric", "Discrete-event simulator", "pytest"],
     metric: "Deadline success 0.871 → 0.921",
     architecture: ["Simulator", "Per-step graph", "Trust model", "α·trust − β·latency − γ·load", "Outcome feedback"],
+    archNotes: ["A discrete-event simulator moves 60 vehicles past 20 roadside servers, with deadline-bound tasks and injected faults.", "Every step the network becomes a graph, with behavioural features for each server, vehicle and link.", "A GNN or a per-node network scores each server's trustworthiness from outcomes a vehicle can actually observe.", "A fixed, explainable rule picks the server; every decision can be broken down into its trust, latency and load parts.", "Each task's success or miss feeds the next step. The true fault state stays sealed away from all training code."],
     hardProblems: [
       "Pre-registered every hypothesis in git before running it.",
       "Sealed ground truth enforced by an import-graph test so labels can't leak.",
@@ -219,6 +225,7 @@ export const projects: Project[] = [
     stack: ["Python", "PyTorch", "UniXcoder", "FAISS", "Parquet", "Cppcheck", "Flawfinder", "pytest"],
     metric: "184K+ C functions indexed",
     architecture: ["PrimeVul", "Static analysis → CWE family", "UniXcoder embeddings", "FAISS IndexFlatIP", "Conditioned retrieval", "LLM verdict"],
+    archNotes: ["Start from PrimeVul: 184K+ real C functions, labelled vulnerable or not.", "Cppcheck and Flawfinder warnings are mapped to a family of weakness types (CWE).", "Each function is embedded with UniXcoder in resumable shards, so a crash costs one shard, not the whole run.", "An exact FAISS index, so approximate search can't blur the experiment.", "Retrieval can be steered by the weakness family, with a leakage guard on every query.", "Next stage, in progress: the LLM sees the examples plus the hint and returns a structured verdict."],
     hardProblems: [
       "Root-caused a 5.4x GPU throughput drop to VRAM allocator thrashing.",
       "Found a silent download truncation causing a 5–9% dataset undercount.",
@@ -270,6 +277,34 @@ export const web3formsKey = "5daec81d-09c9-4b2c-80ca-67df14c6cdf7";
 
 export const contactOptions = {
   roleTypes: ["Full-time 2027", "Internship", "Contract"],
-  projectTypes: ["Web app", "Backend & API", "AI/ML integration", "Other"],
+  projectTypes: ["Website", "Web app", "Backend & API", "AI/ML integration", "Other"],
   budgets: ["< ₹25k", "₹25k–75k", "₹75k–2L", "2L+", "Not sure"],
+};
+
+// ---- "Plan your website" builder ----
+// Timelines are rough planning ranges in weeks. Edit them freely.
+export type SiteType = { id: string; label: string; blurb: string; weeks: [number, number]; pages: string[]; projectType: string };
+export type BuilderFeature = { id: string; label: string; weeks: [number, number] };
+
+export const builder = {
+  types: [
+    { id: "portfolio", label: "Portfolio", blurb: "Show your work and get enquiries", weeks: [1, 2], pages: ["Home", "Work", "About", "Contact"], projectType: "Website" },
+    { id: "business", label: "Business site", blurb: "Services, trust and leads", weeks: [2, 3], pages: ["Home", "Services", "About", "Contact"], projectType: "Website" },
+    { id: "shop", label: "Online store", blurb: "Products, cart and checkout", weeks: [4, 6], pages: ["Home", "Shop", "Product", "Cart"], projectType: "Website" },
+    { id: "app", label: "Web app", blurb: "Accounts, data and dashboards", weeks: [6, 10], pages: ["Landing", "Sign in", "Dashboard", "Settings"], projectType: "Web app" },
+  ] satisfies SiteType[],
+  extraPages: ["About", "Services", "Work", "Blog", "Pricing", "FAQ", "Team", "Contact"],
+  /** Added per page beyond the type's starting set. */
+  extraPageWeeks: [0.25, 0.5] as [number, number],
+  features: [
+    { id: "form", label: "Contact form", weeks: [0, 0.25] },
+    { id: "cms", label: "Edit content yourself", weeks: [0.5, 1] },
+    { id: "booking", label: "Bookings", weeks: [1, 1.5] },
+    { id: "payments", label: "Online payments", weeks: [1, 2] },
+    { id: "accounts", label: "User accounts", weeks: [1, 2] },
+    { id: "admin", label: "Admin dashboard", weeks: [1.5, 3] },
+    { id: "ai", label: "AI assistant", weeks: [1, 2] },
+    { id: "i18n", label: "Multiple languages", weeks: [0.5, 1] },
+  ] satisfies BuilderFeature[],
+  note: "A rough planning range, not a quote. I'll confirm scope and timeline after a short call.",
 };

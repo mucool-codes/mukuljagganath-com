@@ -2,6 +2,8 @@ import { AnimatePresence, m as motion } from "framer-motion";
 import { ArrowDownToLine } from "lucide-react";
 import { lenses, now, profile, stats, type LensId } from "@/data/content";
 import { useEmail } from "./hooks";
+import { InkUnderline, Magnetic } from "./Polish";
+import { SystemDiagram } from "./SystemDiagram";
 
 export function Hero({ lens, setLens }: { lens: LensId; setLens: (l: LensId) => void }) {
   const current = lenses.find((l) => l.id === lens)!;
@@ -25,7 +27,7 @@ export function Hero({ lens, setLens }: { lens: LensId; setLens: (l: LensId) => 
           {profile.availability.map((a) => <span key={a}>· {a}</span>)}
         </p>
         <h1 id="hero-title" className="mt-6 max-w-[19ch] font-serif text-[2.75rem] leading-[1.04] tracking-[-0.01em] md:text-[4rem] lg:text-h1">
-          I build dependable software, <em className="text-signal-ink">end to end.</em>
+          I build dependable software, <em className="text-signal-ink"><InkUnderline>end to end.</InkUnderline></em>
         </h1>
       </div>
 
@@ -62,17 +64,25 @@ export function Hero({ lens, setLens }: { lens: LensId; setLens: (l: LensId) => 
           </AnimatePresence>
         </div>
         <div className="mt-4 flex flex-wrap gap-3">
-          <a href={current.resume} download className="inline-flex h-11 items-center gap-2 rounded-sm bg-foreground px-5 font-medium text-background hover:opacity-90">
-            <ArrowDownToLine size={16} strokeWidth={1.5} aria-hidden /> Resume
-            <span className="font-mono text-label opacity-70">/ {current.label} · PDF</span>
-          </a>
-          <a href="#contact" className="inline-flex h-11 items-center rounded-sm border border-foreground px-5 font-medium hover:bg-muted">
-            Send an enquiry
-          </a>
+          <Magnetic>
+            <a href={current.resume} download className="inline-flex h-11 items-center gap-2 rounded-sm bg-foreground px-5 font-medium text-background hover:opacity-90">
+              <ArrowDownToLine size={16} strokeWidth={1.5} aria-hidden /> Resume
+              <span className="font-mono text-label opacity-70">/ {current.label} · PDF</span>
+            </a>
+          </Magnetic>
+          <Magnetic>
+            <a href="#contact" className="inline-flex h-11 items-center rounded-sm border border-foreground px-5 font-medium hover:bg-muted">
+              Send an enquiry
+            </a>
+          </Magnetic>
         </div>
       </div>
 
-      <aside aria-label="Now" className="col-span-12 mt-12 lg:col-span-4 lg:col-start-9 lg:mt-10 lg:self-end">
+      <div className="col-span-12 mt-12 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:mt-10">
+        <SystemDiagram lens={lens} lensLabel={current.label} />
+      </div>
+
+      <aside aria-label="Now" className="col-span-12 mt-10 lg:col-span-7 lg:mt-12">
         <p className="label-mono mb-3 text-muted-foreground">Now</p>
         <dl className="border-t border-foreground">
           {now.map((n) => (

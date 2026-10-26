@@ -6,6 +6,8 @@ import { Hero } from "@/components/site/Hero";
 import { Work, Drawer } from "@/components/site/Work";
 import { Experience, Footer, Research, Stack } from "@/components/site/Sections";
 import { Contact } from "@/components/site/Contact";
+import { Builder } from "@/components/site/Builder";
+import { Intro } from "@/components/site/Polish";
 
 const isLens = (v: string | null): v is LensId => v === "sde" || v === "backend" || v === "aiml";
 const initialLens = (): LensId => {
@@ -45,6 +47,7 @@ export function App() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-background focus:p-2">
         Skip to content
       </a>
+      <Intro />
       <Nav />
       <main id="main">
         <Hero lens={lens} setLens={setLens} />
@@ -52,6 +55,7 @@ export function App() {
         <Experience />
         <Research onOpen={setOpen} />
         <Stack lens={lens} />
+        <Builder />
         <Contact />
       </main>
       <Footer />

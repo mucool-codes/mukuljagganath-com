@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { profile } from "@/data/content";
+import { inkThemeSwitch } from "./Polish";
 
 /** Email assembled at runtime so the address never sits in the HTML source. */
 export function useEmail() {
@@ -27,10 +28,12 @@ export function useTheme() {
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
-  const toggle = () => {
+  const toggle = (e?: React.MouseEvent) => {
     const next = !dark;
-    document.documentElement.classList.toggle("dark", next);
-    safeSet("theme", next ? "dark" : "light");
+    inkThemeSwitch(e, () => {
+      document.documentElement.classList.toggle("dark", next);
+      safeSet("theme", next ? "dark" : "light");
+    });
     setDark(next);
   };
   return { dark, toggle };

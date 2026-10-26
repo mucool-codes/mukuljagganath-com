@@ -3,8 +3,9 @@ import { AnimatePresence, m as motion } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { profile } from "@/data/content";
 import { useFocusTrap, useTheme } from "./hooks";
+import { Magnetic } from "./Polish";
 
-const links = ["Work", "Experience", "Research", "Stack", "Contact"];
+const links = ["Work", "Experience", "Research", "Stack", "Build", "Contact"];
 
 export function Nav() {
   const { dark, toggle } = useTheme();
@@ -29,15 +30,17 @@ export function Nav() {
         </ul>
         <div className="flex items-center gap-2">
           <button
-            onClick={toggle}
+            onClick={(e) => toggle(e)}
             aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
             className="grid h-9 w-9 place-items-center rounded-sm border border-border hover:bg-muted"
           >
             {dark ? <Sun size={16} strokeWidth={1.5} /> : <Moon size={16} strokeWidth={1.5} />}
           </button>
-          <a href="#contact" className="hidden h-9 items-center rounded-sm bg-signal px-4 text-[14px] font-medium text-signal-foreground hover:opacity-90 sm:inline-flex">
-            Hire me
-          </a>
+          <Magnetic className="hidden sm:inline-flex">
+            <a href="#contact" className="inline-flex h-9 items-center rounded-sm bg-signal px-4 text-[14px] font-medium text-signal-foreground hover:opacity-90">
+              Hire me
+            </a>
+          </Magnetic>
           <button
             className="grid h-9 w-9 place-items-center rounded-sm border border-border md:hidden"
             aria-label="Open menu"

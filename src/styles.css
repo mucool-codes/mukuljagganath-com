@@ -66,6 +66,17 @@
   --overlay: rgb(0 0 0 / 0.6);
 }
 
+/* Ink-wipe theme switch: the new theme is revealed by a growing circle (see Polish.tsx). */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* Drawn ink underline and intro monogram. */
+@keyframes ink-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.ink-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ink-draw 750ms cubic-bezier(.6,0,.2,1) 450ms forwards; }
+@keyframes intro-stroke { from { stroke-dashoffset: 260; fill-opacity: 0; } 70% { fill-opacity: 0; } to { stroke-dashoffset: 0; fill-opacity: 1; } }
+.intro-mj { stroke-dasharray: 260; animation: intro-stroke 800ms cubic-bezier(.6,0,.2,1) forwards; }
+.intro-rule { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ink-draw 400ms cubic-bezier(.6,0,.2,1) 450ms forwards; }
+
 @layer base {
   * { border-color: var(--color-border); }
   html { scroll-behavior: smooth; scroll-padding-top: 72px; color-scheme: light; }

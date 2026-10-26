@@ -4,6 +4,7 @@ import { ArrowUpRight, X } from "lucide-react";
 import { filters, lenses, projects, type LensId, type Project } from "@/data/content";
 import { ArchDiagram, Chip, ProjectLinks, SectionLabel } from "./Primitives";
 import { useFocusTrap } from "./hooks";
+import { ScrollStory } from "./ScrollStory";
 
 export const byId = (id: string) => projects.find((p) => p.id === id)!;
 
@@ -38,10 +39,6 @@ export function Work({ lens, onOpen }: { lens: LensId; onOpen: (id: string) => v
             <p className="mt-6 label-mono text-muted-foreground">Problem</p>
             <p className="mt-2 text-muted-foreground">{featured.problem}</p>
           </div>
-          <div className="col-span-12">
-            <p className="label-mono mb-3 text-muted-foreground">Architecture</p>
-            <ArchDiagram nodes={featured.architecture} note={featured.architectureNote} />
-          </div>
           <div className="col-span-12 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap gap-1.5">{featured.stack.map((s) => <Chip key={s}>{s}</Chip>)}</div>
             <div className="flex items-center gap-6">
@@ -53,6 +50,7 @@ export function Work({ lens, onOpen }: { lens: LensId; onOpen: (id: string) => v
           </div>
         </motion.article>
       </AnimatePresence>
+      <ScrollStory key={featured.id} p={featured} />
 
       <div className="mt-12 flex flex-wrap items-center justify-between gap-4">
         <p className="label-mono text-muted-foreground">More work</p>
