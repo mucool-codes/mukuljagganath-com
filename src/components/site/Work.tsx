@@ -41,7 +41,7 @@ export function Work({ lens, onOpen }: { lens: LensId; onOpen: (id: string) => v
             <p className="mt-2 text-muted-foreground">{featured.problem}</p>
           </div>
           {featured.media?.length ? (
-            <div className="col-span-12">
+            <div className="col-span-12 hidden md:block">
               <Gallery items={featured.media} note={featured.mediaNote} variant="featured" />
             </div>
           ) : null}
@@ -86,7 +86,7 @@ export function ProjectRow({ p, onOpen, note }: { p: Project; onOpen: (id: strin
     <li className="border-b border-border">
       <div className="group relative grid grid-cols-12 gap-x-6 gap-y-3 py-6 transition-colors hover:bg-muted/50 md:px-3 md:-mx-3">
         {p.media?.[0] && (
-          <div className="col-span-12 max-w-[280px] md:col-span-2 md:max-w-none">
+          <div className="hidden md:col-span-2 md:block">
             <Thumb item={p.media[0]} />
           </div>
         )}
@@ -143,7 +143,7 @@ export function Drawer({ id, onClose }: { id: string | null; onClose: () => void
                 <p className="mt-4 text-lead">{p.pitch}</p>
                 <p className="mt-4 inline-block border-l-2 border-signal pl-3 font-mono text-label">{p.metric}</p>
               </header>
-              {p.media?.length ? <Block t={p.media.length > 1 ? "Screens" : "Screen"} wide><Gallery items={p.media} note={p.mediaNote} variant="grid" /></Block> : null}
+              {p.media?.length ? <Block t={p.media.length > 1 ? "Screens" : "Screen"} wide hideOnMobile><Gallery items={p.media} note={p.mediaNote} variant="grid" /></Block> : null}
               <Block t="Problem"><p>{p.problem}</p></Block>
               <Block t="What I built"><List items={p.built} /></Block>
               <Block t="Architecture"><ArchDiagram nodes={p.architecture} note={p.architectureNote} /></Block>
@@ -159,9 +159,9 @@ export function Drawer({ id, onClose }: { id: string | null; onClose: () => void
   );
 }
 
-function Block({ t, children, wide }: { t: string; children: React.ReactNode; wide?: boolean }) {
+function Block({ t, children, wide, hideOnMobile }: { t: string; children: React.ReactNode; wide?: boolean; hideOnMobile?: boolean }) {
   return (
-    <section className="border-t border-border pt-4">
+    <section className={`border-t border-border pt-4 ${hideOnMobile ? "hidden md:block" : ""}`}>
       <h3 className="label-mono mb-3 text-muted-foreground">{t}</h3>
       <div className={wide ? "" : "max-w-[68ch]"}>{children}</div>
     </section>
