@@ -149,7 +149,7 @@ export function Contact() {
                   <div role="tablist" aria-label="Enquiry type" className="inline-flex rounded-sm border border-foreground/80">
                     {(["hiring", "project"] as Tab[]).map((t) => (
                       <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => { setTab(t); setErrors({}); }}
-                        className={`px-4 py-2 font-mono text-label transition-colors duration-150 ${tab === t ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"}`}>
+                        className={`px-4 py-2 font-mono text-label transition-colors duration-150 ${tab === t ? "bg-signal text-signal-foreground" : "text-muted-foreground hover:text-foreground"}`}>
                         {t === "hiring" ? "I'm hiring" : "I have a project"}
                       </button>
                     ))}
@@ -201,7 +201,7 @@ export function Contact() {
               ["Replies", profile.replies],
             ].map(([k, v]) => (
               <div key={k as string} className="border-b border-border py-3">
-                <dt className="uppercase tracking-[0.08em] text-muted-foreground">{k}</dt>
+                <dt className="text-muted-foreground">{k}</dt>
                 <dd className="mt-1 break-words">{v}</dd>
               </div>
             ))}

@@ -71,10 +71,10 @@ export function Nav() {
               </button>
             </div>
             <ul className="container-site">
-              {links.map((l, i) => (
+              {links.map((l) => (
                 <li key={l} className="border-b border-border">
                   <a href={`#${l.toLowerCase()}`} onClick={close} className="flex items-baseline gap-4 py-5 font-serif text-h3">
-                    <span className="label-mono text-muted-foreground">0{i + 1}</span>{l}
+                    {l}
                   </a>
                 </li>
               ))}

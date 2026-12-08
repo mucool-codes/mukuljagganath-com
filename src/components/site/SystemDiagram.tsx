@@ -115,7 +115,7 @@ export function SystemDiagram({ lens, lensLabel }: { lens: LensId; lensLabel: st
       const small = s.w < 420;
       ctx.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
       ctx.clearRect(0, 0, s.w, s.h);
-      ctx.font = `500 ${small ? 10 : 11}px "JetBrains Mono", ui-monospace, monospace`;
+      ctx.font = `500 ${small ? 11 : 12}px "Sora Variable", ui-sans-serif, system-ui, sans-serif`;
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
 
       const pos = new Map(g.nodes.map((n) => [n.id, layout(n)]));

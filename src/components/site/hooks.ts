@@ -18,16 +18,6 @@ function safeSet(k: string, v: string) {
 
 export function useTheme() {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
-  useEffect(() => {
-    const mq = matchMedia("(prefers-color-scheme: dark)");
-    const onChange = (e: MediaQueryListEvent) => {
-      if (safeGet("theme")) return;
-      document.documentElement.classList.toggle("dark", e.matches);
-      setDark(e.matches);
-    };
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
   const toggle = (e?: React.MouseEvent) => {
     const next = !dark;
     inkThemeSwitch(e, () => {

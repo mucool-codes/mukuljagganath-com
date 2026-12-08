@@ -32,7 +32,7 @@ function Lightbox({ items, index, onIndex, onClose, note }: {
   }, [go, onClose]);
 
   return createPortal(
-    <div ref={ref} role="dialog" aria-modal="true" aria-label={`Screen ${index + 1} of ${items.length}`} className="fixed inset-0 z-[70] flex flex-col bg-[#0e0e0c]/[0.98] text-[#edebe4]">
+    <div ref={ref} role="dialog" aria-modal="true" aria-label={`Screen ${index + 1} of ${items.length}`} className="fixed inset-0 z-[70] flex flex-col bg-[#081739]/[0.98] text-[#eaf0ff]">
       <div className="flex items-center justify-between px-4 py-3 font-mono text-label">
         <span>{index + 1} / {items.length}{note ? ` · ${note}` : ""}</span>
         <button data-autofocus onClick={onClose} aria-label="Close viewer" className="grid h-9 w-9 place-items-center rounded-sm border border-white/25 hover:bg-white/10">
@@ -54,44 +54,37 @@ function Lightbox({ items, index, onIndex, onClose, note }: {
   );
 }
 
-/** A screenshot inside a quiet browser frame: three dots, the screen's name, then the image. */
-function Shot({ item, onOpen, priority, size = "lg" }: { item: Media; onOpen: () => void; priority?: boolean; size?: "lg" | "sm" }) {
+/** A screenshot mounted like a blueprint plate: thin outline, drafting corner marks. */
+function Shot({ item, onOpen, size = "lg" }: { item: Media; onOpen: () => void; priority?: boolean; size?: "lg" | "sm" }) {
   return (
     <button
       type="button"
       onClick={onOpen}
-      className="group relative block w-full overflow-hidden rounded-[6px] border border-border bg-background text-left transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-foreground/40 focus-visible:-translate-y-0.5"
+      className={`plate group block w-full bg-signal/[0.04] text-left transition-colors duration-300 hover:bg-signal/[0.09] ${size === "lg" ? "p-3" : "p-2"}`}
       aria-label={`View larger: ${item.caption}`}
     >
-      <span aria-hidden className={`flex items-center gap-1.5 border-b border-border bg-muted ${size === "lg" ? "h-7 px-3" : "h-5 px-2"}`}>
-        <i className="h-1.5 w-1.5 rounded-full bg-foreground/25" />
-        <i className="h-1.5 w-1.5 rounded-full bg-foreground/25" />
-        <i className="h-1.5 w-1.5 rounded-full bg-foreground/25" />
-        {size === "lg" && <span className="ml-2 truncate font-mono text-[11px] text-muted-foreground">{item.label}</span>}
+      <span className="block overflow-hidden">
+        <img
+          src={item.thumb}
+          alt={item.alt}
+          width={960}
+          height={667}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[16/11] w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+        />
       </span>
-      <img
-        src={item.thumb}
-        alt={item.alt}
-        width={960}
-        height={667}
-        loading={priority ? "eager" : "lazy"}
-        decoding="async"
-        className="aspect-[16/11] w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-      />
-      <span aria-hidden className="absolute bottom-2 right-2 grid h-7 w-7 place-items-center rounded-sm border border-border bg-background/90 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+      <span aria-hidden className="absolute bottom-4 right-4 grid h-7 w-7 place-items-center rounded-sm bg-background/90 text-signal-ink opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
         <Maximize2 size={13} strokeWidth={1.5} />
       </span>
     </button>
   );
 }
 
-/** A small framed preview for project rows. */
+/** A small plate for project rows. */
 export function Thumb({ item }: { item: Media }) {
   return (
-    <span aria-hidden className="block overflow-hidden rounded-[5px] border border-border bg-background transition-[border-color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:border-foreground/40">
-      <span className="flex h-4 items-center gap-1 border-b border-border bg-muted px-1.5">
-        <i className="h-1 w-1 rounded-full bg-foreground/25" /><i className="h-1 w-1 rounded-full bg-foreground/25" /><i className="h-1 w-1 rounded-full bg-foreground/25" />
-      </span>
+    <span aria-hidden className="plate block bg-signal/[0.04] p-1.5 transition-colors duration-300 group-hover:bg-signal/[0.1]">
       <img src={item.thumb} alt="" width={960} height={667} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover object-top" />
     </span>
   );
@@ -122,7 +115,7 @@ export function Gallery({ items, note, variant }: { items: Media[]; note?: strin
             <button
               type="button"
               onClick={() => setOpen(0)}
-              className="col-span-2 h-9 rounded-sm border border-border font-mono text-label text-muted-foreground hover:text-foreground md:col-span-1"
+              className="col-span-2 h-10 rounded-sm border border-signal/50 text-label font-medium text-signal-ink hover:bg-signal/10 md:col-span-1"
             >
               View all {items.length} screens
             </button>

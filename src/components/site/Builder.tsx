@@ -54,7 +54,7 @@ export function Builder() {
   };
 
   const chip = (on: boolean) =>
-    `inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1.5 font-mono text-label transition-colors duration-150 ${on ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:border-foreground/50 hover:text-foreground"}`;
+    `inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1.5 font-mono text-label transition-colors duration-150 ${on ? "border-signal bg-signal text-signal-foreground" : "border-border text-muted-foreground hover:border-foreground/50 hover:text-foreground"}`;
 
   return (
     <section id="build" aria-labelledby="build-title" className="container-site py-16 md:py-20">

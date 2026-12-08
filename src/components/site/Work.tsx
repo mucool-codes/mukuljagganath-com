@@ -66,7 +66,7 @@ export function Work({ lens, onOpen }: { lens: LensId; onOpen: (id: string) => v
               key={f}
               aria-pressed={filter === f}
               onClick={() => setFilter(f)}
-              className={`rounded-sm border px-3 py-1 font-mono text-label transition-colors duration-150 ${filter === f ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground"}`}
+              className={`rounded-sm border px-3 py-1 font-mono text-label transition-colors duration-150 ${filter === f ? "border-signal bg-signal text-signal-foreground" : "border-border text-muted-foreground hover:text-foreground"}`}
             >
               {f}
             </button>
