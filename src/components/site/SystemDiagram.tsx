@@ -115,7 +115,7 @@ export function SystemDiagram({ lens, lensLabel }: { lens: LensId; lensLabel: st
       const small = s.w < 420;
       ctx.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
       ctx.clearRect(0, 0, s.w, s.h);
-      ctx.font = `500 ${small ? 11 : 12}px "Sora Variable", ui-sans-serif, system-ui, sans-serif`;
+      ctx.font = `500 ${small ? 11 : 12}px "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif`;
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
 
       const pos = new Map(g.nodes.map((n) => [n.id, layout(n)]));
@@ -234,7 +234,7 @@ export function SystemDiagram({ lens, lensLabel }: { lens: LensId; lensLabel: st
 
   return (
     <figure className="relative">
-      <div ref={wrap} className="relative h-[230px] w-full select-none rounded-sm border border-border bg-background/60 sm:h-[260px]">
+      <div ref={wrap} className="plate relative h-[260px] w-full select-none overflow-hidden sm:h-[320px]">
         <canvas ref={canvas} aria-hidden className="absolute inset-0 touch-pan-y" />
       </div>
       <figcaption className="mt-2 flex flex-wrap items-baseline justify-between gap-2 font-mono text-label text-muted-foreground">

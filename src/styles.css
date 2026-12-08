@@ -3,9 +3,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-serif: "Sora Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Sora Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Sora Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
 
   --text-h1: 3.75rem;
   --text-h1--line-height: 1.06;
@@ -20,9 +20,9 @@
   --text-label: 0.8125rem;
   --text-label--line-height: 1.45;
 
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 10px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -36,36 +36,44 @@
   --color-overlay: var(--overlay);
 }
 
-/* Light: a blueprint print. Pale paper, navy ink. */
+/* Light (default): soft mist with daylight glows. */
 :root {
-  --background: #f2f5fc;
-  --foreground: #0d2150;
-  --muted: #e3e9f7;
-  --muted-foreground: #4a5a82;
-  --border: rgb(13 33 80 / 0.18);
-  --signal: #1f4fc4;
-  --signal-ink: #1f4fc4;
+  --background: #eef1f8;
+  --foreground: #141a33;
+  --muted: #e2e7f3;
+  --muted-foreground: #565f7d;
+  --border: rgb(20 26 51 / 0.12);
+  --card: rgb(255 255 255 / 0.72);
+  --card-edge: rgb(255 255 255 / 0.95);
+  --signal: #2541b2;
+  --signal-ink: #2541b2;
   --signal-foreground: #ffffff;
   --destructive: #b42318;
-  --available: #15803d;
-  --grid-line: rgb(31 79 196 / 0.07);
-  --overlay: rgb(13 33 80 / 0.4);
+  --available: #16a34a;
+  --glow-a: #ffffff;
+  --glow-b: #dde4ff;
+  --shadow: 37 65 178;
+  --overlay: rgb(20 26 51 / 0.35);
 }
 
-/* Default: the blueprint. Deep navy, chalk lines, sky-blue annotations. */
+/* Dark: night mist with a blue glow. */
 .dark {
-  --background: #0d2150;
-  --foreground: #eaf0ff;
-  --muted: #13295e;
-  --muted-foreground: #9aa9cf;
-  --border: rgb(143 208 255 / 0.22);
-  --signal: #8fd0ff;
-  --signal-ink: #8fd0ff;
-  --signal-foreground: #081739;
-  --destructive: #ff8a80;
+  --background: #0c1020;
+  --foreground: #e8ebf7;
+  --muted: #161c33;
+  --muted-foreground: #9aa3c2;
+  --border: rgb(232 235 247 / 0.12);
+  --card: rgb(24 30 56 / 0.72);
+  --card-edge: rgb(255 255 255 / 0.08);
+  --signal: #8ea2ff;
+  --signal-ink: #a9b8ff;
+  --signal-foreground: #0c1020;
+  --destructive: #f97066;
   --available: #4ade80;
-  --grid-line: rgb(143 208 255 / 0.085);
-  --overlay: rgb(4 12 32 / 0.65);
+  --glow-a: #1b2550;
+  --glow-b: #141a3a;
+  --shadow: 0 0 0;
+  --overlay: rgb(0 0 0 / 0.6);
 }
 
 /* Ink-wipe theme switch: the new theme is revealed by a growing circle (see Polish.tsx). */
@@ -86,8 +94,8 @@
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     background-color: var(--color-background);
-    background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 40px 40px;
+    background-image: radial-gradient(900px 640px at 82% 6%, var(--glow-a) 0%, transparent 70%), radial-gradient(760px 560px at 0% 60%, var(--glow-b) 0%, transparent 70%);
+    background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     font-size: var(--text-body);
@@ -96,7 +104,7 @@
     text-rendering: optimizeLegibility;
   }
   h1, h2, h3 { text-wrap: balance; }
-  .font-serif { font-weight: 600; letter-spacing: -0.03em; }
+  .font-serif { font-weight: 700; letter-spacing: -0.035em; }
   .font-mono { font-variant-numeric: tabular-nums; }
   p { text-wrap: pretty; }
   :focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 2px; }
@@ -128,11 +136,15 @@
   color: var(--signal-ink);
 }
 
-/* Blueprint plate: a thin outline with two drafting corner marks. */
+/* Frosted card: the one surface used for screens, projects and panels. */
 @utility plate {
   position: relative;
-  border: 1px solid var(--border);
-  &::before, &::after { content: ""; position: absolute; width: 16px; height: 16px; border: 2px solid var(--signal); pointer-events: none; }
-  &::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
-  &::after { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--card-edge);
+  box-shadow: 0 30px 60px -28px rgb(var(--shadow) / 0.28), 0 8px 18px -10px rgb(var(--shadow) / 0.14);
+  backdrop-filter: blur(8px);
+}
+@utility shadow-float {
+  box-shadow: 0 40px 80px -24px rgb(20 26 51 / 0.32), 0 14px 28px -10px rgb(var(--shadow) / 0.2);
 }

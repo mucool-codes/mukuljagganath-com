@@ -1,19 +1,16 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 
-/** Section marker drawn like a blueprint callout: the name, then a dimension line with an end tick. */
+/** Quiet section marker; each section's own heading does the talking. */
 export function SectionLabel({ title }: { n?: string; title: string }) {
   return (
-    <div className="mb-10 flex items-center gap-4" aria-hidden>
-      <span className="text-[0.9375rem] font-semibold text-signal-ink">{title}</span>
-      <span className="relative h-px flex-1 bg-border"><span className="absolute -top-1.5 right-0 h-3 w-px bg-signal" /></span>
-    </div>
+    <p className="mb-6 text-[15px] font-medium text-muted-foreground" aria-hidden>{title}</p>
   );
 }
 
 export function Chip({ children, dim }: { children: ReactNode; dim?: boolean }) {
   return (
-    <span className={`inline-flex items-center rounded-sm border border-border bg-muted/40 px-2.5 py-0.5 text-label transition-opacity duration-200 ${dim ? "opacity-45" : ""}`}>
+    <span className={`inline-flex items-center rounded-full border border-border bg-[var(--card)] px-2.5 py-0.5 text-[13px] font-medium transition-opacity duration-200 ${dim ? "opacity-45" : ""}`}>
       {children}
     </span>
   );
@@ -25,7 +22,7 @@ export function ArchDiagram({ nodes, note }: { nodes: string[]; note?: string | 
       <ol className="flex flex-col items-stretch md:flex-row md:flex-wrap md:items-center md:gap-y-3">
         {nodes.map((n, i) => (
           <li key={n} className="flex flex-col items-center md:flex-row">
-            <span className="w-full rounded-sm border border-signal/60 bg-signal/5 px-3 py-2 text-center text-label font-medium md:w-auto">{n}</span>
+            <span className="plate w-full rounded-[12px] px-3 py-2 text-center text-[13px] font-medium md:w-auto">{n}</span>
             {i < nodes.length - 1 && (
               <>
                 <ArrowDown aria-hidden size={14} strokeWidth={1.5} className="my-1 text-signal md:hidden" />

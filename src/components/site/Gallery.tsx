@@ -60,10 +60,10 @@ function Shot({ item, onOpen, size = "lg" }: { item: Media; onOpen: () => void; 
     <button
       type="button"
       onClick={onOpen}
-      className={`plate group block w-full bg-signal/[0.04] text-left transition-colors duration-300 hover:bg-signal/[0.09] ${size === "lg" ? "p-3" : "p-2"}`}
+      className={`plate group block w-full text-left transition-transform duration-300 hover:-translate-y-1 ${size === "lg" ? "p-2.5" : "p-2"}`}
       aria-label={`View larger: ${item.caption}`}
     >
-      <span className="block overflow-hidden">
+      <span className="block overflow-hidden rounded-[11px]">
         <img
           src={item.thumb}
           alt={item.alt}
@@ -84,7 +84,7 @@ function Shot({ item, onOpen, size = "lg" }: { item: Media; onOpen: () => void; 
 /** A small plate for project rows. */
 export function Thumb({ item }: { item: Media }) {
   return (
-    <span aria-hidden className="plate block bg-signal/[0.04] p-1.5 transition-colors duration-300 group-hover:bg-signal/[0.1]">
+    <span aria-hidden className="block overflow-hidden rounded-[12px] border border-border">
       <img src={item.thumb} alt="" width={960} height={667} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover object-top" />
     </span>
   );
@@ -115,7 +115,7 @@ export function Gallery({ items, note, variant }: { items: Media[]; note?: strin
             <button
               type="button"
               onClick={() => setOpen(0)}
-              className="col-span-2 h-10 rounded-sm border border-signal/50 text-label font-medium text-signal-ink hover:bg-signal/10 md:col-span-1"
+              className="plate col-span-2 h-11 rounded-[14px] text-[14px] font-semibold hover:text-signal-ink md:col-span-1"
             >
               View all {items.length} screens
             </button>
