@@ -5,6 +5,7 @@ import { filters, lenses, projects, type LensId, type Project } from "@/data/con
 import { ArchDiagram, Chip, ProjectLinks, SectionLabel } from "./Primitives";
 import { useFocusTrap } from "./hooks";
 import { ScrollStory } from "./ScrollStory";
+import { Gallery, Thumb } from "./Gallery";
 
 export const byId = (id: string) => projects.find((p) => p.id === id)!;
 
@@ -39,6 +40,11 @@ export function Work({ lens, onOpen }: { lens: LensId; onOpen: (id: string) => v
             <p className="mt-6 label-mono text-muted-foreground">Problem</p>
             <p className="mt-2 text-muted-foreground">{featured.problem}</p>
           </div>
+          {featured.media?.length ? (
+            <div className="col-span-12">
+              <Gallery items={featured.media} note={featured.mediaNote} variant="featured" />
+            </div>
+          ) : null}
           <div className="col-span-12 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap gap-1.5">{featured.stack.map((s) => <Chip key={s}>{s}</Chip>)}</div>
             <div className="flex items-center gap-6">
@@ -79,14 +85,19 @@ export function ProjectRow({ p, onOpen, note }: { p: Project; onOpen: (id: strin
   return (
     <li className="border-b border-border">
       <div className="group relative grid grid-cols-12 gap-x-6 gap-y-3 py-6 transition-colors hover:bg-muted/50 md:px-3 md:-mx-3">
-        <div className="col-span-12 md:col-span-5">
+        {p.media?.[0] && (
+          <div className="col-span-12 max-w-[280px] md:col-span-2 md:max-w-none">
+            <Thumb item={p.media[0]} />
+          </div>
+        )}
+        <div className={`col-span-12 ${p.media?.[0] ? "md:col-span-4 md:col-start-3" : "md:col-span-6"}`}>
           <button onClick={() => onOpen(p.id)} className="text-left after:absolute after:inset-0 after:content-['']">
             <span className="font-serif text-h3 decoration-signal decoration-1 underline-offset-4 group-hover:underline">{p.title}</span>
             <span className="sr-only"> — open case study</span>
           </button>
           <p className="mt-1 max-w-[60ch] text-muted-foreground">{note ?? p.pitch}</p>
         </div>
-        <div className="col-span-12 flex flex-wrap content-start gap-1.5 md:col-span-4">
+        <div className="col-span-12 flex flex-wrap content-start gap-1.5 md:col-span-3">
           {p.stack.slice(0, 5).map((s) => <Chip key={s}>{s}</Chip>)}
         </div>
         <div className="relative z-10 col-span-12 flex flex-col gap-2 md:col-span-3 md:items-end">
@@ -132,6 +143,7 @@ export function Drawer({ id, onClose }: { id: string | null; onClose: () => void
                 <p className="mt-4 text-lead">{p.pitch}</p>
                 <p className="mt-4 inline-block border-l-2 border-signal pl-3 font-mono text-label">{p.metric}</p>
               </header>
+              {p.media?.length ? <Block t={p.media.length > 1 ? "Screens" : "Screen"} wide><Gallery items={p.media} note={p.mediaNote} variant="grid" /></Block> : null}
               <Block t="Problem"><p>{p.problem}</p></Block>
               <Block t="What I built"><List items={p.built} /></Block>
               <Block t="Architecture"><ArchDiagram nodes={p.architecture} note={p.architectureNote} /></Block>
@@ -147,11 +159,11 @@ export function Drawer({ id, onClose }: { id: string | null; onClose: () => void
   );
 }
 
-function Block({ t, children }: { t: string; children: React.ReactNode }) {
+function Block({ t, children, wide }: { t: string; children: React.ReactNode; wide?: boolean }) {
   return (
     <section className="border-t border-border pt-4">
       <h3 className="label-mono mb-3 text-muted-foreground">{t}</h3>
-      <div className="max-w-[68ch]">{children}</div>
+      <div className={wide ? "" : "max-w-[68ch]"}>{children}</div>
     </section>
   );
 }

@@ -86,7 +86,16 @@ export type Project = {
   researchNote?: string;
   demoUrl: string;
   repoUrl: string;
+  /** Interface screenshots, shown in a browser frame with a full-screen viewer. */
+  media?: Media[];
+  mediaNote?: string;
 };
+
+export type Media = { src: string; thumb: string; label: string; alt: string; caption: string };
+
+const shot = (path: string, label: string, alt: string, caption: string): Media => ({
+  src: `/work/${path}.webp`, thumb: `/work/${path}-thumb.webp`, label, alt, caption,
+});
 
 export const projects: Project[] = [
   {
@@ -119,6 +128,13 @@ export const projects: Project[] = [
       "68 pytest tests, including a dedicated degradation suite.",
       "4-service Docker Compose deployment with health-check-gated startup.",
     ],
+    media: [
+      shot("referrai/admin_overview", "Admin · Overview", "ReferrAI admin overview with revenue referred, commission earned, pending payouts and open fraud alerts, a daily revenue chart and a needs-attention list", "Admin overview: revenue, commissions, pending payouts and what needs a decision today."),
+      shot("referrai/partner_dashboard", "Partner · Dashboard", "ReferrAI partner dashboard with wallet balance, daily earnings chart, tier progress and recent conversions", "Partner dashboard: wallet balance, daily earnings, tier progress and recent conversions."),
+      shot("referrai/fraud_alerts", "Admin · Fraud alerts", "ReferrAI fraud alerts table listing partners, the suspicious signal, a risk score out of 100 and status", "Fraud alerts: suspicious referral activity scored by the risk engine and queued for review."),
+      shot("referrai/payouts", "Admin · Payouts", "ReferrAI payouts page with pending, approved, paid and on-hold totals and a table of withdrawal requests with risk levels", "Payouts: every withdrawal request carries a risk level and is reviewed before money moves."),
+    ],
+    mediaNote: "Demo data",
     demoUrl: "", // TODO: live demo URL
     repoUrl: "", // TODO: GitHub repo URL
   },
@@ -178,6 +194,10 @@ export const projects: Project[] = [
       "Stayed fully functional when the upstream model was retired mid-project.",
       "~93% statement coverage across 10 Vitest suites.",
     ],
+    media: [
+      shot("analyzer/results", "Results", "Content Analyzer results: text extracted from a scanned Instagram post beside four prioritised suggestions", "Results: text pulled from a scanned post, with suggestions for the hook, call to action, hashtags and length, most important first."),
+    ],
+    mediaNote: "Sample post",
     demoUrl: "", // TODO
     repoUrl: "", // TODO
   },
@@ -208,6 +228,10 @@ export const projects: Project[] = [
       "Showed a lightweight per-node model matches the GNN at a fraction of the cost.",
     ],
     researchNote: "IEEE-format manuscript, co-authored",
+    media: [
+      shot("trustgraph/network", "Simulation · Network", "TrustGraph live simulation: a network of roadside servers and vehicles with degraded nodes marked, simulation status and recent trust decisions", "Live simulation: roadside servers, moving vehicles and degraded nodes, with every server choice open to inspection."),
+    ],
+    mediaNote: "Simulation run · seed 100",
     demoUrl: "",
     repoUrl: "https://github.com/mucool-codes/TrustGraph",
   },
@@ -233,6 +257,10 @@ export const projects: Project[] = [
     ],
     results: ["Retrieval infrastructure for a two-person research pipeline.", "Paper in preparation."],
     researchNote: "Paper in progress",
+    media: [
+      shot("vulntriage/findings", "Triage · Findings", "Vulnerability Triage interface: C source with flagged lines beside findings that give the CWE, probability and static-analysis evidence", "Triage view: each flagged function gets a weakness type (CWE), a probability and the static-analysis evidence behind the verdict."),
+    ],
+    mediaNote: "Interface preview of the in-progress LLM stage · sample input",
     demoUrl: "",
     repoUrl: "", // TODO
   },
