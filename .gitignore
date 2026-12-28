@@ -1,4 +1,8 @@
 node_modules
 dist
-.env
-.env.local
+.wrangler
+__pycache__
+source/world/bake
+source/world/*.bin
+source/world/lights.txt
+source/world/meta.json
