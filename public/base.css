@@ -1,0 +1,29 @@
+/* both fonts are free under the SIL Open Font License, see f/LICENSE.txt */
+@font-face{font-family:"Host Grotesk";src:url(f/host-grotesk.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:"Special Gothic Condensed One";src:url(f/special-gothic.woff2) format("woff2");font-weight:400;font-display:swap}
+/* Shared by all eight front pages: reset, page frame, header, and the red line. */
+*{box-sizing:border-box;min-width:0}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}h1,h2,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;isolation:isolate;--gut:clamp(20px,3.4vw,64px)}
+.stage{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1}
+header{position:absolute;inset:0 0 auto;height:64px;padding:0 var(--gut);display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:15px;z-index:3}
+header a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+header .me{font-weight:600}
+header nav{display:flex;gap:clamp(16px,2.2vw,34px)}
+header nav a:hover,.link:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+@media(max-width:640px){header nav a:nth-child(2),header nav a:nth-child(3){display:none}}
+.twin{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.twin path.line{fill:none;stroke:var(--thread,#b94b32);stroke-width:1.5}
+.twin circle{fill:var(--thread,#b94b32)}
+.knot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;z-index:4;cursor:pointer}
+.knot svg{position:absolute;inset:11px;width:22px;height:22px;transition:opacity .35s,transform .5s cubic-bezier(.2,.9,.2,1)}
+.knot .bolt{opacity:0;transform:scale(.4) rotate(-20deg)}
+.knot:is(:hover,:focus-visible,.on) .bolt{opacity:1;transform:none}
+.knot:is(:hover,:focus-visible,.on) .bud{opacity:0;transform:scale(.4)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.twin{z-index:11}.knot{z-index:12}
