@@ -28,6 +28,6 @@ def case(p):
     o.append(f'<section class="dawn"><div class="fix"><p class="rise">{p["hownote"]}</p><div class="go rise">'+(f'<a class="main" href="{p["repo"]}" target="_blank" rel="noopener">Read the code</a><a class="link" href="./index.html#contact">Talk to Mukul</a>' if p.get('repo') else '<a class="main" href="./index.html#contact">Talk to Mukul</a>')+'</div></div></section>')
     return '\n'.join(o)
 
-SHORT=dict(referrai='68 automated tests',tiered='403 signals read per message',triage='184,000 functions searched',trustgraph='92.1% of tasks on time, up from 87.1%',analyzer='About 93% of the code tested',ledgerpay='0 duplicate charges, 10,000 clients retrying',quantedge='0 of 4 models beat a simple guess',signalforge='28 of 30 incidents caught, 1 false alarm')
+SHORT=dict(referrai='117 automated tests',tiered='403 signals read per message',triage='184,000 functions searched, tested on 341',trustgraph='92.1% of tasks on time, up from 87.1%',analyzer='140 tests, about 93% of the code',ledgerpay='0 duplicate charges, 10,000 clients retrying',quantedge='0 of 4 models beat a simple guess',signalforge='28 of 30 incidents caught, 1 false alarm')
 def index(P,img,bg):
     return '<h2 class="rise">All eight projects</h2><ul class="all">'+''.join(f'<li class="rise"><a href="./{p["id"]}.html" data-t="{p["id"]}" data-img="{img(p["id"])}" data-bg="{bg(p["id"])}"><b>{p["name"]}</b><span>{p["kind"]}</span><span>{SHORT[p["id"]]}</span></a></li>' for p in P)+'</ul>'

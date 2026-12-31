@@ -5,7 +5,7 @@ const F = window.Flight && !document.documentElement.classList.contains('flat') 
 const WAYS = [
   ['Here they come.', '100 sent. 1 paid.', 'ReferrAI recognises a repeated sale and ignores it, however many times it arrives.', 'referrai', 4.6],
   ['The router is gone.', 'Every question still got an answer.', 'When Tiered’s router fails, a set of simple rules chooses the model instead.', 'tiered', 5.2],
-  ['One bad block, somewhere in there.', 'Found it, by its likeness.', 'My research looks up known flaws that resemble the code, so an AI model has real examples to judge by.', 'triage', 4.8],
+  ['One bad block, somewhere in there.', 'Found it, by its likeness.', 'My research looks up known flaws that resemble the code. Then it tests whether they help an AI judge. They didn’t, and the paper says so.', 'triage', 4.8],
   ['It still has a valid certificate.', 'The cars stopped asking it.', 'TrustGraph remembers missed deadlines. In tests, 92.1% of tasks finished on time, up from 87.1%.', 'trustgraph', 5.4],
   ['Waiting for an answer.', 'The advice still arrived.', 'After 12 seconds, Content Analyzer stops waiting and its own rules take over.', 'analyzer', 5],
   ['There goes the relay, mid-payment.', 'Killed three times. Nothing lost.', 'The message is saved with the money, so it waits. In testing, all 1,100 events arrived and nobody was charged twice.', 'ledgerpay', 6],
