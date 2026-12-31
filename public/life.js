@@ -1,7 +1,7 @@
 // Small things that are always going on: lantern boats, birds at dusk and dawn, fireflies along the road.
 window.Life = (() => {
   const { clamp, lerp, smooth } = Engine, h1 = (n) => { const x = Math.abs(Math.sin(n * 91.7 + 3.1) * 4373.13); return x - Math.floor(x); }, WOOD = [.30, .17, .10], SAIL = [.86, .78, .66];
-  const BOATS = [[-5, 30, 5, 195, .055, 0], [6, 60, -5, 208, .043, .4], [-52, 250, 50, 272, .035, .1], [46, 340, -30, 282, .030, .6], [30, 735, 24, 800, .040, .3], [16, 800, 24, 745, .034, .8], [-46, -46, 70, -40, .026, .2], [62, -30, -60, -22, .022, .7]];
+  const BOATS = [[-5, 30, 5, 195, .055, 0], [6, 60, -5, 208, .043, .4], [-34, 250, 22, 268, .035, .1], [46, 340, -30, 282, .030, .6], [30, 735, 24, 800, .040, .3], [16, 800, 24, 745, .034, .8], [-46, -46, 70, -40, .026, .2], [62, -30, -60, -22, .022, .7]];
   const swing = (k) => { const f = k % 2, u = f < 1 ? f : 2 - f; return [smooth(u), f < 1 ? 1 : -1, Math.min(u, 1 - u)]; };
   return (t, c, h, out, halos, boats = true) => { const night = clamp(1.3 - Math.abs(h - 1) * 1.2);
     if (boats) for (const [x0, y0, x1, y1, v, o] of BOATS) { const [k, s] = swing(t * v + o), x = lerp(x0, x1, k), y = lerp(y0, y1, k); if (Math.hypot(x - c[0], y - c[1]) > 210) continue; const r = Math.atan2((x1 - x0) * s, (y1 - y0) * s), b = Math.sin(t * 1.3 + o * 9) * .10, C = Math.cos(-r), S = Math.sin(-r), at = (a, f, z) => [x + a * C - f * S, y + a * S + f * C, z + b - .1], P = (a, f, z, sz, col, e) => out.push({ p: at(a, f, z), s: sz, c: col, r: -r, e });

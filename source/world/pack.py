@@ -13,7 +13,7 @@ for r in range(len(REG)-1):
     f=b.T.copy();f[1]=(yy%SP).astype(np.uint8);f=np.delete(f,2,0).reshape(-1) # 23 planes
     W=1536;n=-(-len(f)//(3*W));im=np.zeros((n*W*3),np.uint8);im[:len(f)]=f;Image.fromarray(im.reshape(n,W,3)).save(f'{OUT}{r}.webp',lossless=True,quality=100,method=6,exact=True);sz=os.path.getsize(f'{OUT}{r}.webp');tot+=sz;idx.append(dict(n=len(b),p=parts));print(r,len(b),sz)
 print('total',tot/1e6)
-m2={k:m[k] for k in('o','at','win','tops','posts','lib','mlamps','road','mat')};m2['lights']=[[l['p'],l['k']] for l in m['lights']];m2['files']=idx;m2['span']=SP;m2['wall']=''.join(''.join(map(str,c)) for c in m['wall'])
+m2={k:m[k] for k in('o','at','win','tops','posts','lib','mlamps','road','mat','fire')};m2['lights']=[[l['p'],l['k']] for l in m['lights']];m2['files']=idx;m2['span']=SP;m2['wall']=''.join(''.join(map(str,c)) for c in m['wall'])
 open(SITE+'/world-data.js','w').write('window.WORLD='+json.dumps(m2,separators=(',',':'))+';');print(os.path.getsize(SITE+'/world-data.js'))
 # which cells are solid, one bit each, so blocks can be taken out and the rock behind them shown
 g=np.fromfile('grid.bin',np.uint8)!=0;b=np.packbits(g);W=1050;n=-(-len(b)//(3*W));im=np.zeros(n*W*3,np.uint8);im[:len(b)]=b;Image.fromarray(im.reshape(n,W,3)).save(OUT+'solid.webp',lossless=True,quality=100,method=6,exact=True);print('solid',os.path.getsize(OUT+'solid.webp'))
