@@ -2,10 +2,10 @@ import os
 from html import escape as E
 from PIL import Image
 from demos import D
-K=dict(referrai='P',tiered='T',triage='C',trustgraph='N',analyzer='L')
-CROP={'admin_overview':.85,'fraud_alerts':.70,'partner_dashboard':.70,'payouts':.74,'network':.93,'results':.90}
+K=dict(referrai='P',tiered='T',triage='C',trustgraph='N',analyzer='L',ledgerpay='B',quantedge='Q',signalforge='S')
+CROP={'admin_overview':.85,'fraud_alerts':.70,'partner_dashboard':.70,'payouts':.74,'network':.93,'results':.90,'controller':.93}
 # data-x, data-y, data-z: where the camera looks and how close it is. FOCUS is what it walks up to in each place.
-FOCUS={'referrai':(.66,.40),'tiered':(.68,.36),'triage':(.40,.40),'trustgraph':(.57,.46),'analyzer':(.50,.46)}
+FOCUS={'referrai':(.66,.40),'tiered':(.68,.36),'triage':(.40,.40),'trustgraph':(.57,.46),'analyzer':(.50,.46),'ledgerpay':(.60,.40),'quantedge':(.50,.44),'signalforge':(.60,.40)}
 cam=lambda x,y,z:f'data-x="{x:.2f}" data-y="{y:.2f}" data-z="{z}"'
 # data-h: the hour behind this section (0 dusk, 1 night, 2 dawn). data-d: how far the scene is dimmed. data-b: how soft it is.
 def case(p):
@@ -28,6 +28,6 @@ def case(p):
     o.append(f'<section class="dawn"><div class="fix"><p class="rise">{p["hownote"]}</p><div class="go rise">'+(f'<a class="main" href="{p["repo"]}" target="_blank" rel="noopener">Read the code</a><a class="link" href="./index.html#contact">Talk to Mukul</a>' if p.get('repo') else '<a class="main" href="./index.html#contact">Talk to Mukul</a>')+'</div></div></section>')
     return '\n'.join(o)
 
-SHORT=dict(referrai='68 automated tests',tiered='403 signals read per message',triage='184,000 functions searched',trustgraph='92.1% of tasks on time, up from 87.1%',analyzer='About 93% of the code tested')
+SHORT=dict(referrai='117 automated tests',tiered='403 signals read per message',triage='184,000 functions searched, tested on 341',trustgraph='92.1% of tasks on time, up from 87.1%',analyzer='140 tests, about 93% of the code',ledgerpay='0 duplicate charges, 10,000 clients retrying',quantedge='0 of 4 models beat a simple guess',signalforge='28 of 30 incidents caught, 1 false alarm')
 def index(P,img,bg):
-    return '<h2 class="rise">All five projects</h2><ul class="all">'+''.join(f'<li class="rise"><a href="./{p["id"]}.html" data-t="{p["id"]}" data-img="{img(p["id"])}" data-bg="{bg(p["id"])}"><b>{p["name"]}</b><span>{p["kind"]}</span><span>{SHORT[p["id"]]}</span></a></li>' for p in P)+'</ul>'
+    return '<h2 class="rise">All eight projects</h2><ul class="all">'+''.join(f'<li class="rise"><a href="./{p["id"]}.html" data-t="{p["id"]}" data-img="{img(p["id"])}" data-bg="{bg(p["id"])}"><b>{p["name"]}</b><span>{p["kind"]}</span><span>{SHORT[p["id"]]}</span></a></li>' for p in P)+'</ul>'
